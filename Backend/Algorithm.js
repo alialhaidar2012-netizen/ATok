@@ -1,6 +1,8 @@
 import{options} from 'categories.js';
 
 const combinations = [];
+const weights = {};
+let totalWeight = 0;
 
 function collectAllCombinations(){
 //goes throw all combinations e.g. fashion.men.shoes fashion.men.shirts
@@ -35,3 +37,14 @@ function buildCombinations(prefix, levels){
 
 collectAllCombinations();
 console.log(combinations);
+
+functionn initializeWeights(){
+  combinations.forEach(combo =>{
+    weights[combo] = 100;  //every Combination has first a weight of 100
+    totalWeight += 100;
+  });
+}
+
+initializeWeights();
+console.log(weights);
+console.log(totalWeight);
