@@ -1,4 +1,6 @@
 import{options} from './categories.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { auth } from './firebase.js'; //get who is the current user
 
 const combinations = [];
 const weights = {};
@@ -41,7 +43,7 @@ console.log(combinations);
 function initializeWeights(){
   combinations.forEach(combo =>{
     weights[combo] = 100;  //every Combination has first a weight of 100
-    totalWeight += 100;
+    totalWeight += 100; //counts the sum of all weights
   });
 }
 
@@ -49,3 +51,49 @@ initializeWeights();
 
 console.log(weights);
 console.log(totalWeight);
+
+async function getWeightsFromFirebase(){
+  const currentUser = auth.currentUser;
+  if(currentUser){
+   const db = getFirestore();
+   const userDocRef = doc(db, "users", currentUser.uid);
+
+   try{
+     const userDocSnap = await getDoc(userDocRef);
+
+     //check if the user has already his weights
+     if(userDocSnap.exists() && userDocSnap.data().weights){
+       console.log('weights loaded');
+
+       const savedWeights = userDocSnap.data().weights;
+
+       for (const combo in savedWeights){
+         weights[combo] = savedWeights[combo];
+         totalWeight += savedWeights[combo];
+       }
+     }
+   }catch(error){
+     
+   }
+  }else{
+    console.log('No user logged in. Algorithm isnˋt being able to be set up');
+    initializeWeights();
+    return;
+  }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+}
