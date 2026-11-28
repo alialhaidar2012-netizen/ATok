@@ -38,7 +38,7 @@ function buildCombinations(prefix, levels){
 collectAllCombinations();
 console.log(combinations);
 
-functionn initializeWeights(){
+function initializeWeights(){
   combinations.forEach(combo =>{
     weights[combo] = 100;  //every Combination has first a weight of 100
     totalWeight += 100;
