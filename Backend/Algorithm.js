@@ -88,4 +88,4 @@ async function getWeightsFromFirebase(){
     return;
   }  
 }
-setupAlgorithm
+setupAlgorithm();
