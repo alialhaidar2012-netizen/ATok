@@ -80,7 +80,7 @@ async function getWeightsFromFirebase(){
      console.log('Current Weights:', weights);
      console.log('Totalweight:', totalWeight);
    }catch(error){
-    console.error('Error in Loading or saving the weights:' error); 
+    console.error('Error in Loading or saving the weights:', error); 
    }
   }else{
     console.log('No user logged in. Algorithm isnˋt being able to be set up');
