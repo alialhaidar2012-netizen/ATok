@@ -1,4 +1,4 @@
-import{options} from 'categories.js';
+import{options} from './categories.js';
 
 const combinations = [];
 const weights = {};
