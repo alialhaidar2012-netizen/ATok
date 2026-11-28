@@ -46,5 +46,6 @@ functionn initializeWeights(){
 }
 
 initializeWeights();
+
 console.log(weights);
 console.log(totalWeight);
