@@ -71,29 +71,21 @@ async function getWeightsFromFirebase(){
          weights[combo] = savedWeights[combo];
          totalWeight += savedWeights[combo];
        }
+     }else{
+       await setDoc(userDocRef, {
+         weights: weights // save the whole objekt
+       }, {merge:true});  // merge makes sure that username/email doesnˋt gets overwritten
+       console.log('new weights are saved');
      }
+     console.log('Current Weights:', weights);
+     console.log('Totalweight:', totalWeight);
    }catch(error){
-     
+    console.error('Error in Loading or saving the weights:' error); 
    }
   }else{
     console.log('No user logged in. Algorithm isnˋt being able to be set up');
     initializeWeights();
     return;
-  }
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
+  }  
 }
+setupAlgorithm
