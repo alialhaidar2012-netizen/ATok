@@ -2,9 +2,9 @@ import{options} from './categories.js';
 import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from './firebase.js'; //get who is the current user
 
-const combinations = [];
-const weights = {};
-let totalWeight = 0;
+export const combinations = [];
+export const weights = {};
+export let totalWeight = 0;
 
 function collectAllCombinations(){
 //goes throw all combinations e.g. fashion.men.shoes fashion.men.shirts
