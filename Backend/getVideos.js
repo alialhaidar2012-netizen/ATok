@@ -1,9 +1,9 @@
 import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import {combinations,totalWeight} from './Algorithm.js';
-import{options} from './categories.js';
 import{showVideo} from '../forYou.js';
+
 export function getCategory(){
-  const randomNumber = Math.floor(Math.random() * totalWeight); //a number from 0 too 99999
+  const randomNumber = Math.floor(Math.random() * totalWeight);
 
   let currentSum = 0;
   
