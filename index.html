@@ -16,14 +16,26 @@
     <button class="nav-tab" id="tab-me">Me</button>
   </nav>
 
-  <!-- 2. Container für Videos -->
+  <!-- 2. Container for Videos -->
   <main class="main-content">
   
   <!--For You -->
-  <section class="video-feed tab-content active" id="content-for-you">
-    <p class="placeholder-text">For You Feed-No videos yet</p>
-  </section>
-  
+<section class="video-feed tab-content active" id="content-for-you">
+  <div id="video-player-container">
+    <video id="main-video" controls playsinline></video>
+    
+    <div class="action-container">
+      <button id="like-btn" class="action-btn"> Like</button>
+      <button id="dislike-btn" class="action-btn"> Dislike</button>
+      <button id="subscribe-btn" class="action-btn"> Subscribe</button>
+    </div>
+
+    <div class="video-info" id="video-info">
+      <p><strong>username</strong></p>
+      <p id="video-category">category</p>
+    </div>
+  </div>
+</section>
   <!--Search -->
   <section class="video-feed tab-content" id="content-search">
     <input type="text" placeholder="Search for Videos" style="width: 100%; padding: 10px; border-radius: 5px; border: none; background: #222; color: #fff;">
