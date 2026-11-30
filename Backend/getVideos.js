@@ -12,22 +12,25 @@ export function getCategory(){
     const weight = weights[combo]; //the weight of an category
 
     if (randomNumber >= currentSum && randomNumber < (currentSum + weight)){  //is the number in the range
+      importVideoFromFirebase(combo);
       return combo;
     }
     currentSum += weight;
   }
-  importVideoFromFirebase();
 }
 
 async function importVideoFromFirebase(){
   const db = getFirestore();
-  const videoContainer = document.getElementById('content-for-you');
-
-  videoContainer.innerHTML = '<p class="placeholder-text">Loading videos...</p>';
 
   try{
     const videosRef = collection(db, 'videos');
-    const search = query(videosRef, orderBy('combo', 'desc'));
+    
+    const search = query(
+      videosRef,
+      where('paths', 'array-contains', combo),  
+      orderBy('createdAt', 'desc')
+    );
+    
     const searchResult = await getDocs(search);
 
     showVideo(searchResult);
