@@ -67,7 +67,8 @@ async function uploadVideo(file, category, subCategories){
 
     const allPaths = [category];
 
-    let currentpath = category;
+    let currentPath = category;
+    
     subCategories.forEach(sub => {
       currentPath += '.' + sub;
       allPaths.push(currentPath);
