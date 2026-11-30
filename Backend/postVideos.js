@@ -64,7 +64,14 @@ async function uploadVideo(file, category, subCategories){
     const subPath = subCategories.join('/');
     let path = 'videos/' + category + '/'+(subPath ? subPath + '/':'')+ Date.now() + '_'+ file.name;  
     const storageRef = ref(storage, path);  //upload
-    
+
+    const allPaths = [category];
+
+    let currentpath = category;
+    subCategories.forEach(sub => {
+      currentPath += '.' + sub;
+      allPaths.push(currentPath);
+    });
     await uploadBytes(storageRef, file); //get URL
     //get the link
     const downloadURL = await getDownloadURL(storageRef);
@@ -76,6 +83,7 @@ async function uploadVideo(file, category, subCategories){
       createdAt: Date.now(),
       category: category,
       subCategories: subCategories,
+      paths: allPaths,
       username: username,
       userId: currentUser.uid //UID for maybe other features
     });
