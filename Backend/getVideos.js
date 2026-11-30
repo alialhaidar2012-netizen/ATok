@@ -1,7 +1,7 @@
 import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import {combinations,totalWeight} from './Algorithm.js';
 import{options} from './categories.js';
-
+import{showVideo} from '../forYou.js';
 export function getCategory(){
   const randomNumber = Math.floor(Math.random() * totalWeight); //a number from 0 too 99999
 
@@ -27,6 +27,11 @@ async function importVideoFromFirebase(){
 
   try{
     const videosRef = collection(db, 'videos');
-    const search = query(videosRef, orderBy('', ''));
+    const search = query(videosRef, orderBy('combo', 'desc'));
+    const searchResult = await getDocs(search);
+
+    showVideo(searchResult);
+  }catch(error){
+    console.error('Error by loading the video:', error);
   }
 }
