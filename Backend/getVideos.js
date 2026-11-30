@@ -1,5 +1,5 @@
-import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-import {combinations,totalWeight} from './Algorithm.js';
+import { getFirestore, collection, getDocs, query, orderBy, where } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import {combinations,weights, totalWeight} from './Algorithm.js';
 import{showVideo} from '../forYou.js';
 
 export function getCategory(){
@@ -19,7 +19,7 @@ export function getCategory(){
   }
 }
 
-async function importVideoFromFirebase(){
+async function importVideoFromFirebase(combo){
   const db = getFirestore();
 
   try{
