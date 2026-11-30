@@ -1,13 +1,20 @@
 import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-import {combinations, weight, totalWeights} from './Algorithm.js';
+import {combinations,totalWeight} from './Algorithm.js';
 import{options} from './categories.js';
 
-export function throwDice(){
-  const number = Math.floor(Math.random*100000); //a number from 0 too 99999
+export function getCategory(){
+  const randomNumber = Math.floor(Math.random * totalWeight); //a number from 0 too 99999
 
-  let lastSum = 0;
-  for(let i=0; i<combinations.length; i++){
-    lastSum += weight;
+  let currentSum = 0;
+  
+  for(let i=0; i< combinations.length; i++){
+    const combo += combinations[i];
+    const weight = weights[combo]; //the weight of an category
+
+    if (randomNumber >= currentSum && randomNumber < (currentSum + weight)){  //is the number in the range
+      return combo;
+    }
+    currentSum += weight;
   }
   importVideoFromFirebase();
 }
