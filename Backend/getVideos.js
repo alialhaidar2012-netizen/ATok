@@ -3,12 +3,12 @@ import {combinations,totalWeight} from './Algorithm.js';
 import{options} from './categories.js';
 
 export function getCategory(){
-  const randomNumber = Math.floor(Math.random * totalWeight); //a number from 0 too 99999
+  const randomNumber = Math.floor(Math.random() * totalWeight); //a number from 0 too 99999
 
   let currentSum = 0;
   
   for(let i=0; i< combinations.length; i++){
-    const combo += combinations[i];
+    const combo = combinations[i];
     const weight = weights[combo]; //the weight of an category
 
     if (randomNumber >= currentSum && randomNumber < (currentSum + weight)){  //is the number in the range
