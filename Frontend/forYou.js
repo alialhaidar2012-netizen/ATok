@@ -33,11 +33,11 @@ function setupReactionButtons(category, subCategories){
   const likeBtn = document.getElementById('like-btn');
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
-    updateWeight(allCategories);
+    updateWeight(allCategories, positive);
   }
   const dislikeBtn = document.getElementById('dislike-btn');
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
-    updateWeight(allCategories);
+    updateWeight(allCategories, negative);
   }
 }
