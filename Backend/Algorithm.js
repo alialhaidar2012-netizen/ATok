@@ -42,8 +42,8 @@ console.log(combinations);
 
 function initializeWeights(){
   combinations.forEach(combo =>{
-    weights[combo] = 368;  //every Combination has first a weight of 100
-    totalWeight += 368; //counts the sum of all weights
+    weights[combo] = 100;  //every Combination has first a weight of 100
+    totalWeight += 100; //counts the sum of all weights
   });
 }
 
@@ -98,9 +98,9 @@ export function updateWeights(combo, status){
     weights[combo].weight -= 1;
     totalWeight -= 1;
   }
-  saveWeightsInFirebase(weights[combo]);
+  saveWeightsInFirebase(weights);
 }
-async function saveWeightsInFirebase(weights[combo]){
+async function saveWeightsInFirebase(currentWeights){
   if (currentUser){
   const currentUser = auth.currentUser;
 
