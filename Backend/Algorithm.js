@@ -89,3 +89,7 @@ async function getWeightsFromFirebase(){
   }  
 }
 getWeightsFromFirebase();
+
+export function updateWeights(category, status){
+  
+}
