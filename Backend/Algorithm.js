@@ -90,6 +90,32 @@ async function getWeightsFromFirebase(){
 }
 getWeightsFromFirebase();
 
-export function updateWeights(category, status){
-  
+export function updateWeights(combo, status){
+  if(status === 'like'){
+    weights[combo].weight += 5;
+    totalWeight += 5;
+  }else if(status === 'dislike' && totalWeight > 0){
+    weights[combo].weight -= 1;
+    totalWeight -= 1;
+  }
+  saveWeightsInFirebase(weights[combo]);
+}
+async function saveWeightsInFirebase(weights[combo]){
+  if (currentUser){
+  const currentUser = auth.currentUser;
+
+  const db = getFirestore();
+  const userDocRef = doc(db, 'users', currentUser.uid);
+
+  try{
+    await setDoc(userDocRef, {
+      weights: weights  // save all object with new values
+    }, {merge: true}); //that prevents that the username or passwort can be overwritten by the weights
+    console.log('New Weights safed');
+  }catch(error){
+    console.error('Saving the Weights failed', error);
+  }
+  }
+  console.log('currentUser not found');
+  alert('Please Login');
 }
