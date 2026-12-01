@@ -100,6 +100,7 @@ export function updateWeights(combo, status){
   }
   saveWeightsInFirebase(weights[combo]);
 }
+async function saveWeightsInFirebase(weights[combo]){
   if (currentUser){
   const currentUser = auth.currentUser;
 
@@ -114,7 +115,8 @@ export function updateWeights(combo, status){
   }catch(error){
     console.error('Saving the Weights failed', error);
     }
-  }
+  }else{
   console.log('currentUser not found');
   alert('Please Login');
+  }
 }
