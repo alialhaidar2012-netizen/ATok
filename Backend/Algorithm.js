@@ -101,15 +101,14 @@ export function updateWeights(combo, status){
   saveWeightsInFirebase(weights);
 }
 async function saveWeightsInFirebase(currentWeights){
-  if (currentUser){
   const currentUser = auth.currentUser;
-
+  if (currentUser){
   const db = getFirestore();
   const userDocRef = doc(db, 'users', currentUser.uid);
 
   try{
     await setDoc(userDocRef, {
-      weights: weights  // save all object with new values
+      currentWeights: currentWeights  // save all object with new values
     }, {merge: true}); //that prevents that the username or passwort can be overwritten by the weights
     console.log('New Weights safed');
   }catch(error){
