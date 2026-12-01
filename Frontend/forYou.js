@@ -8,13 +8,13 @@ export function showVideo(querySnapshot){
     videoElement.src = videoData.url;
     videoElement.play();
     
-    showVideoInfo(videoData);
+    videoInfo(videoData);
   }else{
     console.log('No videos found');
   }
 }
 
-function showVideoInfo(videoData){
+function videoInfo(videoData){
   const infoElement = document.getElementById('video-info');
   infoElement.innerHTML = `<p><strong>${videoData.username || 'anonym'}</strong></p>`;
   document.getElementById('video-category').textContent = videoData.category;
