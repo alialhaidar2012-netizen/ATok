@@ -1,7 +1,7 @@
 export function showVideo(querySnapshot){
   if(!querySnapshot.empty){
     //take the first video
-    const doc =  querSnapshot.docs[0];
+    const doc =  querySnapshot.docs[0];
     const videoData = doc.data();
 
     const videoElement = document.getElementById('main-video');
