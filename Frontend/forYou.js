@@ -23,9 +23,12 @@ function videoInfo(videoData){
 }
 
 function setupReactionButtons(category, subCategories){
-  const allCategories = category.subCategories;
+  const subString = subCategories.join('.');
+  const allCategories = subCategories.length > 0
+    ? categorie+'.'+subCategories.join('.')
+    : category;
+
   //they are made once in index.html in interest to reach a better performance
-  
   const likeBtn = document.getElementById('like-btn');
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
