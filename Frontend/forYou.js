@@ -23,9 +23,8 @@ function videoInfo(videoData){
 }
 
 function setupReactionButtons(category, subCategories){
-  const subString = subCategories.join('.');
   const allCategories = subCategories.length > 0
-    ? categorie+'.'+subCategories.join('.')
+    ? category+'.'+subCategories.join('.')
     : category;
 
   //they are made once in index.html in interest to reach a better performance
