@@ -265,3 +265,27 @@
 .register-link:hover {
   color: #fff !important;
 }
+/* ========================================= */
+/* STYLING FÜR DEN LOGOUT BUTTON */
+/* ========================================= */
+
+#logout-btn {
+  position: absolute; /* Absolut positioniert, um ihn aus dem normalen Fluss zu nehmen */
+  top: 15px;          /* Abstand von oben */
+  left: 15px;         /* Abstand von links */
+  background-color: #ff00ff; /* Magenta */
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px; /* Abgerundete Ecken für einen modernen Look */
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 100;       /* Sorgt dafür, dass er über anderen Elementen schwebt */
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#logout-btn:hover {
+  background-color: #d600d6; /* Etwas dunkleres Magenta beim Hover */
+  transform: scale(1.05);    /* Kleiner Vergrößerungseffekt */
+}
