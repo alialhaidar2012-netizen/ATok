@@ -4,13 +4,16 @@ import { signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/1
 
 const meSection = document.getElementById("content-me");
 
-window.loggedIn = false;
-
-if(!window.loggedIn){
-  prepareForLogin();
-}else{
-  createHTML();
-}
+onAuthStateChanged(auth, (user) => {        //only if something changes
+  if(user){
+    console.log("User is already logged in:", user.username);
+    window.loggedIn = true;
+    createHTML();
+  }else{
+    console.log("No user logged in");
+    prepareForLogin();
+  }
+});
 
 function prepareForLogin() {
   const loginForm = document.createElement('div');
