@@ -6,7 +6,7 @@ const meSection = document.getElementById("content-me");
 
 onAuthStateChanged(auth, (user) => {        //only if something changes
   if(user){
-    console.log("User is already logged in:", user.username);
+    console.log("User is already logged in:", user.uid);
     window.loggedIn = true;
     createHTML();
   }else{
