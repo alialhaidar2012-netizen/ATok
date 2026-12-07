@@ -2,7 +2,7 @@ import{signOut} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js
 import{options} from '../Backend/categories.js';
 
 let meSection;
-let takeVideo, selectVideo, settingsForPost, postButton, titleInput;
+let takeVideo, selectVideo, settingsForPost, postButton, titleInput, logoutBtn;
 const contentMe = document.getElementById('content-me');
 const categorySelector = document.createElement('select');
 let categoryHTML = '<option value="">Please choose</option>';
@@ -94,7 +94,7 @@ window.makeDropdowns = makeDropdowns;
 
 function appendHTML() {
   settingsForPost.append(categorySelector,titleInput, optionContainer);
-  meSection.append(takeVideo, selectVideo, settingsForPost, postButton);
+  meSection.append(takeVideo, selectVideo, settingsForPost, postButton, logoutBtn);
   contentMe.append(meSection);
 }
 window.appendHTML = appendHTML;
