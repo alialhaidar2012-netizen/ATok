@@ -11,6 +11,7 @@ onAuthStateChanged(auth, (user) => {        //only if something changes
     createHTML();
   }else{
     console.log("No user logged in");
+    user.loggedIn = false;
     prepareForLogin();
   }
 });
