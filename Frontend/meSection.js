@@ -1,4 +1,5 @@
 import{signOut} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import{auth} from '../Backend/firebase.js';
 import{options} from '../Backend/categories.js';
 
 let meSection;
@@ -17,7 +18,7 @@ export function createHTML (){
   logoutBtn = document.createElement('button');
   logoutBtn.id = 'logout-btn';
   logoutBtn.textContent = 'Log Out';
-  logoutBtn.onclick = signOut(auth);
+  logoutBtn.onclick = () => signOut(auth);
   
   takeVideo = document.createElement('button');
   takeVideo.id = 'take-video';
