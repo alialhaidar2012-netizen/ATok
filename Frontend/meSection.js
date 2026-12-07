@@ -1,3 +1,4 @@
+import(signOut) from 'firbase/auth'
 import{options} from '../Backend/categories.js';
 
 let meSection;
@@ -12,6 +13,11 @@ export function createHTML (){
   
   meSection = document.createElement('div');
   meSection.id = 'me-section';
+
+  logoutBtn = document.createElement('button');
+  logoutBtn.id = 'logout-btn';
+  logoutBtn.textContent = 'Log Out';
+  logoutBtn.onclick = signOut(auth);
   
   takeVideo = document.createElement('button');
   takeVideo.id = 'take-video';
