@@ -4,13 +4,12 @@ import{options} from '../Backend/categories.js';
 
 let meSection;
 let takeVideo, selectVideo, settingsForPost, postButton, titleInput, logoutBtn;
-const contentMe = document.getElementById('content-me');
-const categorySelector = document.createElement('select');
 let categoryHTML = '<option value="">Please choose</option>';
 const optionContainer = document.createElement('div');
 
 export function createHTML (){
-  contentMe.innerHTML = '';
+  const contentMe = document.getElementById('content-me');
+  const categorySelector = document.createElement('select');
   
   meSection = document.createElement('div');
   meSection.id = 'me-section';
@@ -55,10 +54,10 @@ export function createHTML (){
       alert('Please select or take a Video first');
     }
   }
-  window.makeDropdowns();
+  window.makeDropdowns(contentMe, categorySelector);
 }
 
-function makeDropdowns() {
+function makeDropdowns(contentMe, categorySelector) {
   categorySelector.id = 'categorySelector';
 
   options.forEach(item =>{
@@ -89,11 +88,11 @@ function makeDropdowns() {
     }
   }
   });
-  window.appendHTML();
+  window.appendHTML(contentMe, categorySelector);
 }
 window.makeDropdowns = makeDropdowns;
 
-function appendHTML() {
+function appendHTML(contentMe, categorySelector) {
   settingsForPost.append(categorySelector,titleInput, optionContainer);
   meSection.append(takeVideo, selectVideo, settingsForPost, postButton, logoutBtn);
   contentMe.append(meSection);
