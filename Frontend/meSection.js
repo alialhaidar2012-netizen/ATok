@@ -1,4 +1,4 @@
-import(signOut) from 'firbase/auth'
+import{signOut} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 import{options} from '../Backend/categories.js';
 
 let meSection;
