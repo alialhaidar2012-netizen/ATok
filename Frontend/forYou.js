@@ -1,4 +1,4 @@
-import{updateWeight} from 'Algorithm.js';
+import{updateWeights} from '../Backend/Algorithm.js';
 
 export function showVideo(querySnapshot){
   if(!querySnapshot.empty){
