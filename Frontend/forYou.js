@@ -45,7 +45,7 @@ function setupReactionButtons(category, subCategories){
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
 
-    if(likeOutline.style.display === 'none'){ //if it is already clicked the like is removed
+    if(likeOutline.style.display === 'block'){ //if it is already clicked the like is removed
       likeOutline.style.display = 'block';
       likeFilled.style.display = 'none';
     }else {
@@ -57,7 +57,7 @@ function setupReactionButtons(category, subCategories){
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
 
-    if(dislikeOutline.style.display === 'none'){ //if it is already clicked the like is removed
+    if(dislikeOutline.style.display === 'block'){ //if it is already clicked the like is removed
       dislikeOutline.style.display = 'block';
       dislikeFilled.style.display = 'none';
     }else {
@@ -69,7 +69,7 @@ function setupReactionButtons(category, subCategories){
   suscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
     
-    if(suscrOutline.style.display === 'none'){ //if it is already clicked the like is removed
+    if(suscrOutline.style.display === 'block'){ //if it is already clicked the like is removed
       suscrOutline.style.display = 'block';
       suscrFilled.style.display = 'none';
     }else {
