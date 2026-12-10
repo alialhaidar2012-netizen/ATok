@@ -53,10 +53,7 @@ function setupReactionButtons(category, subCategories){
       likeFilled.style.display = 'block';
     }
     updateWeights(allCategories, 'like');
-  }
-  
-  const dislikeBtn = document.getElementById('dislike-btn');
-  
+  }  
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
 
@@ -69,7 +66,7 @@ function setupReactionButtons(category, subCategories){
     }
     updateWeights(allCategories, 'dislike');
   }
-  suscribeBtn.onclick = () => {
+  suscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
     
     if(suscrOutline.style.display === 'none'){ //if it is already clicked the like is removed
