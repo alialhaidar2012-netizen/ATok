@@ -31,16 +31,8 @@ function setupReactionButtons(category, subCategories){
 
   //they are made once in index.html in interest to reach a better performance
   const likeBtn = document.getElementById('like-btn');  
-  const likeOutline = likeBtn.querySelector('.icon-outline');
-  const likeFilled = likeBtn.querySelector('.icon-filled');
-
   const dislikeBtn = document.getElementById('dislike-btn');  
-  const dislikeOutline = dislikeBtn.querySelector('.icon-outline');
-  const dislikeFilled = dislikeBtn.querySelector('.icon-filled');
-  
   const suscrBtn = document.getElementById('suscribe-btn');  
-  const suscrOutline = suscrBtn.querySelector('.icon-outline');
-  const suscrFilled = suscrBtn.querySelector('.icon-filled');
   
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
