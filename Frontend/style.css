@@ -1,3 +1,4 @@
+/*the whole CSS-Code is written by an AI*/
 /* ========================================= */
 /* 1. GRUNDEINSTELLUNGEN (Reset)             */
 /* ========================================= */
@@ -53,16 +54,16 @@ body {
 }
 
 /* ========================================= */
-/* 3. TAB-LOGIK (Der entscheidende Fix!)     */
+/* 3. TAB-LOGIK (Wichtig für das Umschalten) */
 /* ========================================= */
-/* Wir sprechen hier BEIDE Klassen an, damit diese Regel stärker ist 
-   als die .video-feed Regel weiter unten. */
+/* Diese Regel versteckt ALLE Tabs standardmäßig. Sie steht AUSSERHALB der Media Query! */
 .video-feed.tab-content {
-  display: none; 
+  display: none;
 }
 
+/* Diese Regel zeigt NUR den Tab an, der die Klasse "active" hat. */
 .video-feed.tab-content.active {
-  display: flex; 
+  display: flex;
   flex-direction: column;
 }
 
@@ -80,7 +81,6 @@ body {
 .video-feed {
   flex-grow: 1;
   overflow-y: auto;
-  /* display: flex; <-- ENTFERNT, damit es keinen Konflikt gibt */
   flex-direction: column;
   align-items: center;
   padding: 20px 10px;
@@ -91,7 +91,7 @@ body {
   display: none;
 }
 
-/* Container für Video und Buttons (Zentriert) */
+/* Container für Video und Buttons */
 .video-and-actions {
   display: flex;
   flex-direction: row; 
@@ -99,26 +99,31 @@ body {
   justify-content: center; 
   gap: 20px; 
   width: 100%;
-  max-width: 600px;
+  max-width: 800px; /* Breiter, damit die Buttons Platz haben */
   margin: 0 auto;
+  position: relative; /* Wichtig für die absolute Positionierung der Buttons */
 }
 
-/* Das Video */
+/* Das Video (Zentriert) */
 #main-video {
-  flex-grow: 1;
-  max-width: 400px;
+  width: 100%;
+  max-width: 400px; /* Feste Breite für das Video */
   max-height: 70vh;
   border-radius: 10px;
   background-color: #000;
   object-fit: contain;
+  margin: 0 auto; /* Zentriert das Video */
 }
 
-/* Die Button-Leiste */
+/* Die Button-Leiste (Außen rechts) */
 .action-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding-bottom: 20px;
+  position: absolute; /* Hebt die Buttons aus dem Fluss */
+  right: 0; /* Ganz nach rechts */
+  bottom: 20px; /* Unten ausrichten */
 }
 
 .action-btn {
@@ -135,6 +140,21 @@ body {
 
 .action-btn:hover {
   transform: scale(1.1);
+}
+
+/* Icon-Steuerung über Klassen */
+.action-btn .icon-filled {
+  display: none;
+}
+.action-btn .icon-outline {
+  display: block;
+}
+
+.action-btn.active .icon-filled {
+  display: block;
+}
+.action-btn.active .icon-outline {
+  display: none;
 }
 
 .action-btn img {
