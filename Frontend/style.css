@@ -53,16 +53,16 @@ body {
 }
 
 /* ========================================= */
-/* 3. TAB-LOGIK (Wichtig für das Umschalten) */
+/* 3. TAB-LOGIK (Der entscheidende Fix!)     */
 /* ========================================= */
-/* Diese Regel versteckt ALLE Tabs standardmäßig. Sie steht AUSSERHALB der Media Query! */
-.tab-content {
-  display: none;
+/* Wir sprechen hier BEIDE Klassen an, damit diese Regel stärker ist 
+   als die .video-feed Regel weiter unten. */
+.video-feed.tab-content {
+  display: none; 
 }
 
-/* Diese Regel zeigt NUR den Tab an, der die Klasse "active" hat. */
-.tab-content.active {
-  display: flex;
+.video-feed.tab-content.active {
+  display: flex; 
   flex-direction: column;
 }
 
@@ -80,7 +80,7 @@ body {
 .video-feed {
   flex-grow: 1;
   overflow-y: auto;
-  display: flex;
+  /* display: flex; <-- ENTFERNT, damit es keinen Konflikt gibt */
   flex-direction: column;
   align-items: center;
   padding: 20px 10px;
@@ -94,10 +94,10 @@ body {
 /* Container für Video und Buttons (Zentriert) */
 .video-and-actions {
   display: flex;
-  flex-direction: row; /* Nebeneinander */
-  align-items: flex-end; /* Buttons unten ausrichten */
-  justify-content: center; /* Zentriert die Gruppe */
-  gap: 20px; /* Abstand zwischen Video und Buttons */
+  flex-direction: row; 
+  align-items: flex-end; 
+  justify-content: center; 
+  gap: 20px; 
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
