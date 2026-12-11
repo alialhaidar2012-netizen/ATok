@@ -45,37 +45,18 @@ function setupReactionButtons(category, subCategories){
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
 
-    if(likeOutline.style.display === 'block'){ //if it is already clicked the like is removed
-      likeOutline.style.display = 'block';
-      likeFilled.style.display = 'none';
-    }else {
-      likeOutline.style.display = 'none';
-      likeFilled.style.display = 'block';
-    }
+    likeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'like');
   }  
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
 
-    if(dislikeOutline.style.display === 'block'){ //if it is already clicked the like is removed
-      dislikeOutline.style.display = 'block';
-      dislikeFilled.style.display = 'none';
-    }else {
-      dislikeOutline.style.display = 'none';
-      dislikeFilled.style.display = 'block';
-    }
+    dislikeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'dislike');
   }
   suscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
-    
-    if(suscrOutline.style.display === 'block'){ //if it is already clicked the like is removed
-      suscrOutline.style.display = 'block';
-      suscrFilled.style.display = 'none';
-    }else {
-      suscrOutline.style.display = 'none';
-      suscrFilled.style.display = 'block';
-    }
+    suscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'suscribe');
   }
 }
