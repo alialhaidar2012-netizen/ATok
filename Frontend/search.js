@@ -9,7 +9,7 @@ if(searchInput){
     const searchTerm = event.target.value.trim();  //take the value without taking the blanks at the beginnig and the end
 
     if(searchTerm === '') {
-      resultsContainer.innerHTML = '';
+      resultContainer.innerHTML = '';
       return;
     }
   });
