@@ -18,7 +18,7 @@ if(searchInput){
  }
 }
 
-async function initSearch(searchedTitle){
+async function initSearch(searchTerm){
   const db = getFirestore();
   const videosRef = collection(db, 'videos');
 
@@ -38,7 +38,7 @@ async function initSearch(searchedTitle){
       resultContainerner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
       return;
     }
-    showSearchResults();  
+    showSearchResults(querySnapshot);  
   }catch(error){
     console.error("search error:", error);
     resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
