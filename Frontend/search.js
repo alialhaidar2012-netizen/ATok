@@ -2,6 +2,7 @@ import { getFirestore, collection, query, where, getDocs, orderBy } from 'https:
 
 const searchInput = document.getElementById('search-input');
 const resultContainer = document.getElementById('search-results');
+resultContainer.id="resultContainer";
 
 function getSearchWords(){
 if(searchInput){
@@ -14,4 +15,15 @@ if(searchInput){
     }
   });
 }
+}
+
+async function initSearch(){
+  const db = getFirestore();
+  const videosRef = collection(db, 'videos');
+
+  try{
+    
+  }catch(error){
+    
+  }
 }
