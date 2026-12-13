@@ -76,7 +76,7 @@ async function uploadVideo(file, category, subCategories){
     await uploadBytes(storageRef, file); //get URL
     //get the link
     const downloadURL = await getDownloadURL(storageRef);
-    const cleanTitle = title.replace(/^(the|a|an)\s+/i, '');  //'^' this means the beginning of a text "/s+" means if there are more Letters behind it doesn't take them e.g. Theater it takes the 'the' the i stands fore case-insensitive
+    const cleanedTitle = title.replace(/^(the|a|an)\s+/i, '');  //'^' this means the beginning of a text "/s+" means if there are more Letters behind it doesn't take them e.g. Theater it takes the 'the' the i stands fore case-insensitive
     
     //only the link to save storage space
     await addDoc(collection(db, 'videos'), {
