@@ -47,6 +47,7 @@ function showSearchResults(result){
   querySnapshot.forEach((doc) => {
     const videoData = doc.data();
 
-    const resultItem = document.createElement('div');
+    const resultContainer = document.getElementById("resultContainer");
+    resultContainer.innerHTML = videoData;
   });
 }
