@@ -13,10 +13,9 @@ if(searchInput){
       resultContainer.innerHTML = '';
       return;
     }
-  });
-
   initSearch(searchTerm);
-}
+  });
+ }
 }
 
 async function initSearch(searchedTitle){
@@ -33,20 +32,20 @@ async function initSearch(searchedTitle){
 
     const querySnapshot = await getDocs(q);
 
-    resultsContainer.innerHTML = '';
+    resultContainer.innerHTML = '';
 
     if(querySnapshot.empty){
-      resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
+      resultContainerner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
       return;
     }
+    showSearchResults();  
   }catch(error){
     console.error("search error:", error);
     resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
   }
-    showSearchResults(querySnapshot);  
 }
 
-function showSearchResults(result){
+function showSearchResults(){
   querySnapshot.forEach((doc) => {
     const videoData = doc.data();
 
