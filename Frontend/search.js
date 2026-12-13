@@ -14,10 +14,12 @@ if(searchInput){
       return;
     }
   });
+
+  initSearch(searchTerm);
 }
 }
 
-async function initSearch(){
+async function initSearch(searchedTitle){
   const db = getFirestore();
   const videosRef = collection(db, 'videos');
 
@@ -37,17 +39,29 @@ async function initSearch(){
       resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
       return;
     }
-    showSearchResults(querySnapshot);
   }catch(error){
-    
+    console.error("search error:", error);
+    resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
   }
+    showSearchResults(querySnapshot);  
 }
 
 function showSearchResults(result){
+const resultContainer = document.getElementById("resultContainer");
   querySnapshot.forEach((doc) => {
     const videoData = doc.data();
 
-    const resultContainer = document.getElementById("resultContainer");
-    resultContainer.innerHTML = videoData;
+    const clone = template.content.cloneNode(true);
+
+    const videoElement = 
+      clone.querySelector('.search-video');
+    videoElement.src= videoData.url
+
+    clone.querySelector('.search-username').textContent = `@${videoData.username || 'anonym'}`;
+    clone.querySelector('.search-meta').textContent = `${videoData.name}`;
+
+    resultsContainer.appendChild(clone);
   });
 }
+
+getSearchWords();
