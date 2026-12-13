@@ -25,8 +25,8 @@ async function initSearch(searchTerm){
   try{
     const q = query(
       videosRef,
-      where('searchedTitle', '>=', searchTerm),
-      where('searchedTitle', '<=', searchTerm + '\uf8ff'),
+      where('searchTitle', '>=', searchTerm),
+      where('searchTitle', '<=', searchTerm + '\uf8ff'),
       orderBy('searchedTitle')
     );
 
@@ -35,17 +35,17 @@ async function initSearch(searchTerm){
     resultContainer.innerHTML = '';
 
     if(querySnapshot.empty){
-      resultContainerner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
+      resultContainer.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
       return;
     }
     showSearchResults(querySnapshot);  
   }catch(error){
     console.error("search error:", error);
-    resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
+    resultContainer.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
   }
 }
 
-function showSearchResults(){
+function showSearchResults(querySnapshot){
   querySnapshot.forEach((doc) => {
     const videoData = doc.data();
 
