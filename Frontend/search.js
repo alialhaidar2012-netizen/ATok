@@ -1,8 +1,8 @@
 import { getFirestore, collection, query, where, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
 const searchInput = document.getElementById('search-input');
-const resultContainer = document.getElementById('search-results');
-resultContainer.id="resultContainer";
+const resultContainer = document.getElementById('resultContainer');
+const template = document.getElementById('search-result-template');
 
 function getSearchWords(){
 if(searchInput){
@@ -47,20 +47,18 @@ async function initSearch(searchedTitle){
 }
 
 function showSearchResults(result){
-const resultContainer = document.getElementById("resultContainer");
   querySnapshot.forEach((doc) => {
     const videoData = doc.data();
 
-    const clone = template.content.cloneNode(true);
+    const clone = template.content.cloneNode(true); //clone template
 
-    const videoElement = 
-      clone.querySelector('.search-video');
-    videoElement.src= videoData.url
+    const videoElement = clone.querySelector('.search-video');  //insert the Data
+    videoElement.src= videoData.url;
 
     clone.querySelector('.search-username').textContent = `@${videoData.username || 'anonym'}`;
     clone.querySelector('.search-meta').textContent = `${videoData.name}`;
 
-    resultsContainer.appendChild(clone);
+    resultContainer.appendChild(clone);
   });
 }
 
