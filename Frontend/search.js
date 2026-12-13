@@ -22,8 +22,31 @@ async function initSearch(){
   const videosRef = collection(db, 'videos');
 
   try{
-    
+    const q = query(
+      videosRef,
+      where('searchedTitle', '>=', searchTerm),
+      where('searchedTitle', '<=', searchTerm + '\uf8ff'),
+      orderBy('searchedTitle')
+    );
+
+    const querySnapshot = await getDocs(q);
+
+    resultsContainer.innerHTML = '';
+
+    if(querySnapshot.empty){
+      resultsConatiner.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
+      return;
+    }
+    showSearchResults(querySnapshot);
   }catch(error){
     
   }
+}
+
+function showSearchResults(result){
+  querySnapshot.forEach((doc) => {
+    const videoData = doc.data();
+
+    const resultItem = document.createElement('div');
+  });
 }
