@@ -51,7 +51,20 @@
   <!--Search -->
   <section class="video-feed tab-content" id="content-search">
     <input type="text" placeholder="Search for Videos" style="width: 100%; padding: 10px; border-radius: 5px; border: none; background: #222; color: #fff;">
-    <div id="search-results"></div>
+
+    <div id="searchSection">
+    <div id="resultContainer"></div>
+
+    <template id="search-result-template">
+      <div class="search-video-wrapper">
+        <video class="search-video" controls playsinline></video> <!--the controls are for all things you need for a video e.g. Stopp-Button, Play-Button, etc. playsinline is that for apple device it isn't in full screen-->
+        <div class=""search-video-info>
+          <p><strong class="search-username"></strong></p>
+          <p class="search-meta"></p>
+        </div>
+      </div>
+    </template>
+    </div>
   </section>
   
   <!-- Abo-->
