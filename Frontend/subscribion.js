@@ -1,1 +1,24 @@
+import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { auth } from '../Backend/firebase.js';
 
+const subscriptionResults = document.getElementById('subscription-results');
+const template = document.getElementById('search-result-template');  //we use the same template like in the search
+
+async function getTheCreatorYouSubscribed(creatorId){
+  const currentUser = auth.currentUser;
+
+  if(currentUser){
+    const db = getFirestore();
+    const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+
+  }else if(userSnap.exists()){
+      const subs = userSnap.data().subscriptions || [];
+      return subs.includes(creatorId);
+  }else{
+    console.log("No current User found")
+    return;
+  }
+}
+
+async function toggleSubscription(creatorId){
+}
