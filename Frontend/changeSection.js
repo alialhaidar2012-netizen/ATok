@@ -35,7 +35,7 @@ const swipeThreshold = 50;
 
 function findCurrentIndex() {
   const currentTab = document.querySelector('.nav-tab.active');
-  const tabNames = ['for-you', 'search', 'abo', 'me'];
+  const tabNames = ['for-you', 'search', 'subscriptions', 'me'];
   let currentIndex = tabNames.indexOf(currentTab.id.replace('tab-', ''));
   checkLeftOrRight(currentIndex, tabNames);
 }
