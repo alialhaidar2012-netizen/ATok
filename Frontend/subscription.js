@@ -1,7 +1,11 @@
 import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from '../Backend/firebase.js';
 
-const subscriptionResults = document.getElementById('subscription-results');
+const creatorsList = document.getElementById('subscribed-creators-list');
+const creatorVideosView = document.getElementById('creator-videos-view');
+const creatorVideosContainer = document.getElementById('creator-videos-container');
+const backToCreatorsBtn = document.getElementById('back-to-creators-btn');
+const creatorViewName = document.getElementById('creator-view-name');
 const template = document.getElementById('search-result-template');  //we use the same template like in the search
 
 
