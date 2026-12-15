@@ -1,3 +1,4 @@
+/*CSS Code is made with AI*/
 /* ========================================= */
 /* 1. GRUNDEINSTELLUNGEN (Reset)             */
 /* ========================================= */
@@ -390,4 +391,98 @@ body {
   .nav-tab { font-size: 18px; }
   .video-feed { padding: 40px 20px; }
   #main-video { max-width: 500px; }
+}
+
+/* ========================================= */
+/* 10. STYLING FÜR SUBSCRIPTIONS             */
+/* ========================================= */
+.creators-list {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.creator-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-align: left;
+}
+
+.creator-card:hover {
+  background-color: #1a1a1a;
+  transform: scale(1.01);
+}
+
+.creator-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #fe2c55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.creator-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.creator-videos-view {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.creator-view-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.creator-view-header h3 {
+  font-size: 18px;
+  color: #fff;
+}
+
+.back-btn {
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: #333;
+}
+
+.creator-videos-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
