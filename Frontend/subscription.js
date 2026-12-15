@@ -4,14 +4,16 @@ import { auth } from '../Backend/firebase.js';
 const subscriptionResults = document.getElementById('subscription-results');
 const template = document.getElementById('search-result-template');  //we use the same template like in the search
 
-async function getTheCreatorYouSubscribed(creatorId){
+
+async function getTheSubscribedCreators(creatorId){
   const currentUser = auth.currentUser;
 
   if(currentUser){
     const db = getFirestore();
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
-
-  }else if(userSnap.exists()){
+    
+    if(userSnap.exists()) return;
+    
       const subs = userSnap.data().subscriptions || [];
       return subs.includes(creatorId);
   }else{
