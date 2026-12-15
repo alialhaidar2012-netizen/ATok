@@ -13,22 +13,27 @@ const currentUser = auth.getFirestore();
 async function getTheSubscribedCreators(creatorId){
   if(currentUser){
     const db = getFirestore();
-    const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+    const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
-    if(userSnap.exists()) return;
+    if(!userSnap.exists()) return [];
     
       const subs = userSnap.data().subscriptions || [];
-      return subs.includes(creatorId);
-    
-    if(subs !== false){ //search only if there are any uids
-      
-    }
-    
+
+      const creators = await Promise.all( // Promise.all is better than await because it makes all its work concurrently 
+        subs.map(async (uid) => {              // map goes through all promises in the array an for every promise it applies a function and gives us an array in the same length
+          const snap = await getDoc(doc(db, 'users', uid));
+          if(!snap.exists()) return null;
+          return{ uid, username: snap.data().username };
+        })
+      );
+
+      return creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
+                                       // Boolean has been written without "()" at the end because that would invoke immediately and gives us false because it'd be Boolean(undefinded)
   }else{
     console.log("No current User found")
     return;
   }
 }
-
+async function getUidByUsername
 async function toggleSubscription(creatorId){
 }
