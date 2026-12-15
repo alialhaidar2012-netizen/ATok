@@ -8,10 +8,9 @@ const backToCreatorsBtn = document.getElementById('back-to-creators-btn');
 const creatorViewName = document.getElementById('creator-view-name');
 const template = document.getElementById('search-result-template');  //we use the same template like in the search
 
+const currentUser = auth.getFirestore();
 
 async function getTheSubscribedCreators(creatorId){
-  const currentUser = auth.currentUser;
-
   if(currentUser){
     const db = getFirestore();
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
@@ -20,6 +19,11 @@ async function getTheSubscribedCreators(creatorId){
     
       const subs = userSnap.data().subscriptions || [];
       return subs.includes(creatorId);
+    
+    if(subs !== false){ //search only if there are any uids
+      
+    }
+    
   }else{
     console.log("No current User found")
     return;
