@@ -1,4 +1,4 @@
-import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, updateDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from '../Backend/firebase.js';
 
 const container = document.getElementById('subscribed-creators-list');
@@ -9,10 +9,10 @@ const creatorViewName = document.getElementById('creator-view-name');
 const template = document.getElementById('search-result-template');  //we use the same template like in the search
 
 const currentUser = auth.getFirestore();
+const db = getFirestore();
 
 async function getTheSubscribedCreators(creatorId){
   if(currentUser){
-    const db = getFirestore();
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
     if(!userSnap.exists()) return [];
@@ -46,14 +46,28 @@ function makeButtonsWithCreatorsNames(creator){
     button.textContent = `${creator.username}`;
 
     button.onclick = () => {
-      showCreatorsVideos(creator);
+      showCreatorsVideos(creator.uid, creator.username);
     }
     container.appendChild("button");
   }  
 } 
 
-async function showCreatorsVideos(creator){
+async function showCreatorsVideos(creatorUid, creatorUsername){
+  try{
+    const videosRef = collection(db, 'videos');
     
+    const search = query(
+      videosRef,
+      where('paths', '==',creatorUid),  
+      orderBy('createdAt', 'desc')
+    );
+    
+    const searchResult = await getDocs(search);
+
+    showVideo(searchResult);
+  }catch(error){
+    console.error('Error by loading the video:', error);
+  }
 }
 
 getTheSubscribedCreators(creatorId);
