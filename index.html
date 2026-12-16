@@ -24,28 +24,12 @@
   <div id="video-player-container">
   <div class="video-and-actions">
   <video id="main-video" controls playsinline style="width: 300px; height: 400px; background: #333;"></video>    
-    <div class="action-container">
-      <button id="like-btn" class="action-btn">
-        <img src="./Frontend/images/like-image-green.svg" alt="LIKE" class="icon-filled">  
-        <img src="./Frontend/images/like-outline.svg" alt="LIKE" class="icon-outline">
-      <span class="btn-text">Like</span>
-      </button>
-      <button id="dislike-btn" class="action-btn">
-        <img src="./Frontend/images/dislike-image-red.svg" alt="DISLIKE" class="icon-filled">
-        <img src="./Frontend/images/dislike-outline.svg" alt="DISLIKE" class="icon-outline">
-      <span class="btn-text">Dislike</span>
-      </button>
-      <button id="suscribe-btn" class="action-btn">
-        <img src="./Frontend/images/suscribe-image-yellow.svg" alt="SUSCRIBE" class="icon-filled">
-        <img src="./Frontend/images/suscribe-outline.svg" alt="SUSCRIBE" class="icon-outline">
-      <span class="btn-text">Suscribe</span>
-      </button>
-    </div>
   </div>
     <div class="video-info" id="video-info">
       <p><strong>username</strong></p>
       <p id="video-category">category</p>
     </div>
+       <div> id="player-actions-slot"</div>
   </div>
 </section>
     
@@ -59,10 +43,12 @@
     <template id="search-result-template">
       <div class="search-video-wrapper">
         <video class="search-video" controls playsinline></video> <!--the controls are for all things you need for a video e.g. Stopp-Button, Play-Button, etc. playsinline is that for apple device it isn't in full screen-->
+        
         <div class="search-video-info">
           <p><strong class="search-username"></strong></p>
           <p class="search-meta"></p>
         </div>
+       <div> id="player-actions-slot"</div>
       </div>
     </template>
     </div>
@@ -84,6 +70,7 @@
    </div>
       <div id="creator-videos-container"
         class="creator-videos-container"></div>
+       <div> id="player-actions-slot"</div>
     </div>
   </section>
   
@@ -96,7 +83,25 @@
   
   <!--video upload-->
   <input type="file" id="videoInput" accept="video/*" style="display: none;">
-  
+
+  <!--Template-->
+  <div class="action-container">
+      <button id="like-btn" class="action-btn like-btn">
+        <img src="./Frontend/images/like-image-green.svg" alt="LIKE" class="icon-filled">  
+        <img src="./Frontend/images/like-outline.svg" alt="LIKE" class="icon-outline">
+      <span class="btn-text">Like</span>
+      </button>
+      <button id="dislike-btn" class="action-btn dislike-btn">
+        <img src="./Frontend/images/dislike-image-red.svg" alt="DISLIKE" class="icon-filled">
+        <img src="./Frontend/images/dislike-outline.svg" alt="DISLIKE" class="icon-outline">
+      <span class="btn-text">Dislike</span>
+      </button>
+      <button id="suscribe-btn" class="action-btn subscribe-tn">
+        <img src="./Frontend/images/suscribe-image-yellow.svg" alt="SUSCRIBE" class="icon-filled">
+        <img src="./Frontend/images/suscribe-outline.svg" alt="SUSCRIBE" class="icon-outline">
+      <span class="btn-text">Suscribe</span>
+      </button>
+    </div>
   <!--scripts-->
   <script src="Frontend/changeSection.js" defer></script>
   <script type="module" src="Frontend/meSection.js"></script>
