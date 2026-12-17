@@ -1,3 +1,5 @@
+import { updatWeights } from '../Backend/Algorithm.js'
+
 export function createActionButtons(){
   const template = document.getElementById('action-buttons-template');
   if(!template){
@@ -37,5 +39,33 @@ function createVideoCard(videoData, temlate){
   return clone;
 }
 
+function setupReactionButtons(category, subCategories){
+  const allCategories = subCategories.length > 0
+    ? category+'.'+subCategories.join('.')
+    : category;
+
+  //they are made once in index.html in interest to reach a better performance
+  const likeBtn = document.getElementById('like-btn');  
+  const dislikeBtn = document.getElementById('dislike-btn');  
+  const suscrBtn = document.getElementById('suscribe-btn');  
+  
+  likeBtn.onclick = () => {
+    console.log(`Like for ${allCategories} pushed!`);
+
+    likeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
+    updateWeights(allCategories, 'like');
+  }  
+  dislikeBtn.onclick = () => {
+    console.log(`Dislike for ${allCategories} pushed!`);
+
+    dislikeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
+    updateWeights(allCategories, 'dislike');
+  }
+  suscrBtn.onclick = () => {
+    console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
+    suscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
+    updateWeights(allCategories, 'suscribe');
+  }
+}
 
 initReactionButtons();
