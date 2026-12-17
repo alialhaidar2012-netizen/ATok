@@ -31,6 +31,11 @@ function createVideoCard(videoData, temlate){
   const reactionButtons = createReactionButtons();
 
   slot.appendChild(buttons);
+
+  const wrapper = clone.querySelector('.search-video-wrapper');
+  if(wrapper) setupReactionButtons(wrapper, videoData);
+  return clone;
 }
+
 
 initReactionButtons();
