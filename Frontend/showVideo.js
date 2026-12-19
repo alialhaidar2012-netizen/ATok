@@ -30,7 +30,7 @@ function createVideoCard(videoData, template){
   usernameOfCreator.textContent = `${videoData.username || 'anonym'}`;
 
   const slot = clone.querySelector('.card-actions-slot');
-  const reactionButtons = createReactionButtons();
+  const reactionButtons = createActionButtons();
 
   slot.appendChild(button);
 
@@ -40,18 +40,20 @@ function createVideoCard(videoData, template){
 }
 
 function setupReactionButtons(scope, videoData){
-  const allCategories = subCategories.length > 0
+  const { category, subCategories =[], userId} = videoData;  //get it from video Data
+                                                             // =[] means it is an Array
+  const allCategories = subCategories.length > 
     ? category+'.'+subCategories.join('.')
     : category;
 
   //they are made once in index.html in interest to reach a better performance
-  const likeBtn = scope.querySelector('like-btn');  
-  const dislikeBtn = scope.querySelector('dislike-btn');  
-  const suscrBtn = scope.querySelector('suscribe-btn');
+  const likeBtn = scope.querySelector('.like-btn');  
+  const dislikeBtn = scope.querySelector('.dislike-btn');  
+  const suscrBtn = scope.querySelector('.suscribe-btn');
 
-  likeBtn.classList.remove('like-btn');  
-  dislikeBtn.classList.remove('dislike-btn');  
-  suscrBtn.classList.remove('suscribe-btn');  
+  likeBtn.classList.remove('active');  
+  dislikeBtn.classList.remove('active');  
+  suscrBtn.classList.remove('active');  
   
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
