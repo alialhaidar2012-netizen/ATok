@@ -39,15 +39,15 @@ function createVideoCard(videoData, temlate){
   return clone;
 }
 
-function setupReactionButtons(category, subCategories){
+function setupReactionButtons(scope, videoData){
   const allCategories = subCategories.length > 0
     ? category+'.'+subCategories.join('.')
     : category;
 
   //they are made once in index.html in interest to reach a better performance
-  const likeBtn = document.getElementById('like-btn');  
-  const dislikeBtn = document.getElementById('dislike-btn');  
-  const suscrBtn = document.getElementById('suscribe-btn');  
+  const likeBtn = scope.getElementById('like-btn');  
+  const dislikeBtn = scope.getElementById('dislike-btn');  
+  const suscrBtn = scope.getElementById('suscribe-btn');  
   
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
