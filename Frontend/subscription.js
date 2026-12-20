@@ -1,6 +1,7 @@
 import { getFirestore, doc, getDoc, updateDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from '../Backend/firebase.js';
-import { showVideo } from 'showVideo.js';
+import { renderVideoList } from './showVideo.js';
+
 const currentUser = auth.getFirestore();
 const db = getFirestore();
 
@@ -20,7 +21,7 @@ async function getTheSubscribedCreators(creatorId){
         })
       );
 
-      return creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
+      const validCreators = creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
                                        // Boolean has been written without "()" at the end because that would invoke immediately and gives us false because it'd be Boolean(undefinded)
     makeButtonsWIthCreatorsNames(creator);
   }else{
@@ -30,6 +31,9 @@ async function getTheSubscribedCreators(creatorId){
 }
 
 function makeButtonsWithCreatorsNames(creator){
+  const container = document.getElementById('subscribed-creators-list');
+
+  container.innerHTML = '';
   for(let i=0; i < creators.length; i++){
     
     const creator = creators[i];
@@ -46,20 +50,31 @@ function makeButtonsWithCreatorsNames(creator){
 } 
 
 async function showCreatorsVideos(creatorUid, creatorUsername){
+  const list = document.getElementById('subscribed-creators-list');
+  const view = document.getElementById('creator-videos-view');
+  const container = document.getElementById('creator-videos-container');
+  const name = document.getElementById('creator-view-name');
+
+  if(list) list.style.display = 'none';
+  if(view) view.style.display = 'flex';
+  if(name) name.textContent = '${creatorUsername}';
+  if(container) container.innerHTML = '<p class="placeholder-text">Loading videos...</p>';
+  
   try{
     const videosRef = collection(db, 'videos');
     
     const search = query(
       videosRef,
-      where('paths', '==',creatorUid),  
-      orderBy('createdAt', 'desc')
+      where('userId', '==', creatorUid),  
+      orderBy('createdAt', 'desc') //sort for when you created it
     );
     
     const searchResult = await getDocs(search);
 
-    showVideo(searchResult);
+    renderVideoList(searchResult, 'creator-videos-container');
   }catch(error){
     console.error('Error by loading the video:', error);
+    container.innerHTML = ' <p class="placeholder-text">Erro by loading videos</p>';
   }
 }
 
