@@ -1,11 +1,11 @@
-import { getFirestore, doc, getDoc, updateDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from './firebase.js';
-import { renderVideoList } from '../FrontendshowVideo.js';
+import { renderVideoList } from '../Frontend/showVideo.js';
 
-const currentUser = auth.getFirestore();
+const currentUser = auth.currentUser;
 const db = getFirestore();
 
-async function getTheSubscribedCreators(creatorId){
+async function getTheSubscribedCreators(){
   if(currentUser){
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
@@ -23,7 +23,7 @@ async function getTheSubscribedCreators(creatorId){
 
       const validCreators = creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
                                        // Boolean has been written without "()" at the end because that would invoke immediately and gives us false because it'd be Boolean(undefinded)
-    makeButtonsWIthCreatorsNames(creator);
+    makeButtonsWithCreatorsNames(creator);
   }else{
     console.log("No current User found")
     return;
@@ -45,7 +45,7 @@ function makeButtonsWithCreatorsNames(creator){
     button.onclick = () => {
       showCreatorsVideos(creator.uid, creator.username);
     }
-    container.appendChild("button");
+    container.appendChild(button);
   }  
 } 
 
@@ -72,7 +72,9 @@ async function showCreatorsVideos(creatorUid, creatorUsername){
     const searchResult = await getDocs(search);
 
     renderVideoList(searchResult, 'creator-videos-container');
+    
   }catch(error){
+    
     console.error('Error by loading the video:', error);
     container.innerHTML = ' <p class="placeholder-text">Erro by loading videos</p>';
   }
