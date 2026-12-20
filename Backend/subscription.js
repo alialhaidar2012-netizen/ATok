@@ -1,11 +1,11 @@
-import { getFirestore, doc, getDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, collection, where, query, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from './firebase.js';
 import { renderVideoList } from '../Frontend/showVideo.js';
 
-const currentUser = auth.currentUser;
 const db = getFirestore();
 
 async function getTheSubscribedCreators(){
+  const currentUser = auth.currentUser;
   if(currentUser){
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
@@ -13,7 +13,7 @@ async function getTheSubscribedCreators(){
     
       const subs = userSnap.data().subscriptions || [];
 
-      const creator = await Promise.all( // Promise.all is better than await because it makes all its work concurrently 
+      const creators = await Promise.all( // Promise.all is better than await because it makes all its work concurrently 
         subs.map(async (uid) => {              // map goes through all promises in the array an for every promise it applies a function and gives us an array in the same length
           const snap = await getDoc(doc(db, 'users', uid));
           if(!snap.exists()) return;
@@ -21,16 +21,16 @@ async function getTheSubscribedCreators(){
         })
       );
 
-      return creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
+      const validCreators = creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
                                        // Boolean has been written without "()" at the end because that would invoke immediately and gives us false because it'd be Boolean(undefinded)
-    makeButtonsWithCreatorsNames(creators);
+    makeButtonsWithCreatorsNames(validCreators);
   }else{
     console.log("No current User found")
     return;
   }
 }
 
-function makeButtonsWithCreatorsNames(creator){
+function makeButtonsWithCreatorsNames(creators){
   const container = document.getElementById('subscribed-creators-list');
 
   container.innerHTML = '';
@@ -57,7 +57,7 @@ async function showCreatorsVideos(creatorUid, creatorUsername){
 
   if(list) list.style.display = 'none';
   if(view) view.style.display = 'flex';
-  if(name) name.textContent = '${creatorUsername}';
+  if (name) name.textContent = `${creatorUsername}`;
   if(container) container.innerHTML = '<p class="placeholder-text">Loading videos...</p>';
   
   try{
