@@ -1,6 +1,6 @@
 import { getFirestore, doc, getDoc, updateDoc, collection, where, query, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-import { auth } from '../Backend/firebase.js';
-import { renderVideoList } from './showVideo.js';
+import { auth } from './firebase.js';
+import { renderVideoList } from '../FrontendshowVideo.js';
 
 const currentUser = auth.getFirestore();
 const db = getFirestore();
