@@ -1,4 +1,5 @@
 import { getFirestore, collection, query, where, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import {} from '../Frontend/showVideo.js'
 
 const searchInput = document.getElementById('search-input');
 const resultContainer = document.getElementById('resultContainer');
@@ -44,21 +45,4 @@ async function initSearch(searchTerm){
     resultContainer.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
   }
 }
-
-function showSearchResults(querySnapshot){
-  querySnapshot.forEach((doc) => {
-    const videoData = doc.data();
-
-    const clone = template.content.cloneNode(true); //clone template
-
-    const videoElement = clone.querySelector('.search-video');  //insert the Data
-    videoElement.src= videoData.url;
-
-    clone.querySelector('.search-username').textContent = `@${videoData.username || 'anonym'}`;
-    clone.querySelector('.search-meta').textContent = `${videoData.name}`;
-
-    resultContainer.appendChild(clone);
-  });
-}
-
 getSearchWords();
