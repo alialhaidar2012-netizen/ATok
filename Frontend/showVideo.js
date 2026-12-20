@@ -74,4 +74,47 @@ function setupReactionButtons(scope, videoData){
   }
 }
 
+export function renderVideoList(querySnapshot, containerId, templateId = 'search-result-template') {
+  const container = document.getElementById(containerId);
+  const template = document.getElementById(templateId);
+
+  if (!container || !template) return;
+
+  container.innerHTML = '';
+
+  if (!querySnapshot || querySnapshot.empty) {
+    container.innerHTML = '<p style="color: #888;">No Videos found.</p>';
+    return;
+  }
+
+  querySnapshot.forEach(doc => {
+    container.appendChild(createVideoCard(doc.data(), template));
+  });
+}
+
+export function showVideo(querySnapshot) {
+  if (!querySnapshot || querySnapshot.empty) {
+    console.log('No videos found');
+    return;
+  }
+
+  const videoData = querySnapshot.docs[0].data();
+
+  const videoElement = document.getElementById('main-video');
+  videoElement.src = videoData.url;
+  videoElement.play();
+
+  const infoElement = document.getElementById('video-info');
+  if (infoElement) {
+    infoElement.innerHTML = `<p><strong>${videoData.username || 'anonym'}</strong></p>`;
+  }
+  const categoryEl = document.getElementById('video-category');
+  if (categoryEl) categoryEl.textContent = videoData.category;
+
+  // Buttons einmalig in den Player-Slot klonen, dann verdrahten
+  initReactionButtons();
+  const playerContainer = document.getElementById('video-player-container');
+  setupReactionButtons(playerContainer, videoData);
+}
+
 initReactionButtons();
