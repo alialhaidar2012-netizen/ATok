@@ -42,7 +42,7 @@ function createVideoCard(videoData, template){
 function setupReactionButtons(scope, videoData){
   const { category, subCategories =[], userId} = videoData;  //get it from video Data
                                                              // =[] means it is an Array
-  const allCategories = subCategories.length > 
+  const allCategories = subCategories.length > 0
     ? category+'.'+subCategories.join('.')
     : category;
 
