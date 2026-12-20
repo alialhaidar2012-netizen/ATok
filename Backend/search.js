@@ -1,9 +1,8 @@
 import { getFirestore, collection, query, where, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-import { showVideo} from '../Frontend/showVideo.js'
+import { renderVideoList } from '../Frontend/showVideo.js'
 
 const searchInput = document.getElementById('search-input');
 const resultContainer = document.getElementById('resultContainer');
-const template = document.getElementById('search-result-template');
 
 function getSearchWords(){
 if(searchInput){
@@ -28,7 +27,7 @@ async function initSearch(searchTerm){
       videosRef,
       where('searchTitle', '>=', searchTerm),
       where('searchTitle', '<=', searchTerm + '\uf8ff'),
-      orderBy('searchedTitle')
+      orderBy('searchTitle')
     );
 
     const querySnapshot = await getDocs(q);
@@ -39,12 +38,10 @@ async function initSearch(searchTerm){
       resultContainer.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
       return;
     }
-    showSearchResults(querySnapshot);  
+    renderVideoList(querySnapshot, 'resultContainer');  
   }catch(error){
     console.error("search error:", error);
     resultContainer.innerHTML = '<p style ="color: #888;">No Videos found.</p>'
   }
 }
 getSearchWords();
-
-showVideo();
