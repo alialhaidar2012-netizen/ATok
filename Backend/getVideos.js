@@ -1,6 +1,6 @@
 import { getFirestore, collection, getDocs, query, orderBy, where } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import {combinations,weights, totalWeight} from './Algorithm.js';
-import{showVideo} from '../forYou.js';
+import{showVideo} from '../showVideo.js';
 
 export function getCategory(){
   const randomNumber = Math.floor(Math.random() * totalWeight);
