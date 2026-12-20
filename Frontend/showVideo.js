@@ -1,5 +1,5 @@
-import { updateWeights } from '../Backend/Algorithm.js'
-
+import { updateWeights } from '../Backend/Algorithm.js';
+import { showVideo } from 'showVideo.js';
 export function createActionButtons(){
   const template = document.getElementById('action-buttons-template');
   if(!template){
