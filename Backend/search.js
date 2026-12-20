@@ -1,5 +1,5 @@
 import { getFirestore, collection, query, where, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-import {} from '../Frontend/showVideo.js'
+import { showVideo} from '../Frontend/showVideo.js'
 
 const searchInput = document.getElementById('search-input');
 const resultContainer = document.getElementById('resultContainer');
@@ -46,3 +46,5 @@ async function initSearch(searchTerm){
   }
 }
 getSearchWords();
+
+showVideo();
