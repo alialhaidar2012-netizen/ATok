@@ -21,9 +21,9 @@ async function getTheSubscribedCreators(){
         })
       );
 
-      const validCreators = creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
+      return creators.filter(Boolean); // filter only takes the elments where the function(Boolean) is true => without filter you would see null for the deleted users
                                        // Boolean has been written without "()" at the end because that would invoke immediately and gives us false because it'd be Boolean(undefinded)
-    makeButtonsWithCreatorsNames(creator);
+    makeButtonsWithCreatorsNames(creators);
   }else{
     console.log("No current User found")
     return;
@@ -66,7 +66,7 @@ async function showCreatorsVideos(creatorUid, creatorUsername){
     const search = query(
       videosRef,
       where('userId', '==', creatorUid),  
-      orderBy('createdAt', 'desc') //sort for when you created it
+      orderBy('createdAt', 'desc') //sort after when you created it
     );
     
     const searchResult = await getDocs(search);
@@ -80,4 +80,4 @@ async function showCreatorsVideos(creatorUid, creatorUsername){
   }
 }
 
-getTheSubscribedCreators(creatorId);
+getTheSubscribedCreators();
