@@ -1,4 +1,4 @@
-import { getFirestore, doc, getDoc, collection, where, query, getDocs, updateDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { getFirestore, doc, collection, where, query, getDoc, updateDoc, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from './firebase.js';
 import { renderVideoList } from '../Frontend/showVideo.js';
 
@@ -32,7 +32,7 @@ export async function toggleSubscription(creatorId, userId){
   }
   await updateDoc(userRef, {subscriptions: subs});
   
-  return subscriptions;
+  return subscribed;
 }
 
 async function getTheSubscribedCreators(){
