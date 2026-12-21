@@ -80,8 +80,8 @@ function setupReactionButtons(scope, videoData){
     
   subscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
-    suscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
-    toggleSubscription(creatorId)
+    subscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
+    toggleSubscription(creatorId, userId)
     }
   }
 }
