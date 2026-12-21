@@ -11,10 +11,11 @@ export async function isSubscribed(creatorId){
   if(!userSnap.exists()) return false;
 
   const subs = userSnap.data().subscriptions || [];
+  
   return subs.includes(creatorId); //log the creatorId
 }
 
-export async function toggleSubscription(creatorId, userId){
+export async function toggleSubscription(creatorId){
   const currentUser = auth.currentUser; // this is written in every function so that it is updated every time
   
   const userRef =  doc(db, 'users', currentUser.uid);
