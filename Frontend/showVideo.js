@@ -32,7 +32,7 @@ function createVideoCard(videoData, template){
   const slot = clone.querySelector('.card-actions-slot');
   const reactionButtons = createActionButtons();
 
-  slot.appendChild(button);
+  slot.appendChild(reactionButtons);
 
   const wrapper = clone.querySelector('.search-video-wrapper');
   if(wrapper) setupReactionButtons(wrapper, videoData);
@@ -58,18 +58,18 @@ function setupReactionButtons(scope, videoData){
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
 
-    likeBtn.classList.toggle('active', sub);   //it changes the class of the button so that you see the filled icon
+    likeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'like');
   }  
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
 
-    dislikeBtn.classList.toggle('active', sub);   //it changes the class of the button so that you see the filled icon
+    dislikeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'dislike');
   }
   suscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
-    suscrBtn.classList.toggle('active', sub);   //it changes the class of the button so that you see the filled icon
+    suscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'suscribe');
   }
 }
@@ -108,8 +108,8 @@ export function showVideo(querySnapshot) {
   if (infoElement) {
     infoElement.innerHTML = `<p><strong>${videoData.username || 'anonym'}</strong></p>`;
   }
-  const categoryEl = document.getElementById('video-category');
-  if (categoryEl) categoryEl.textContent = videoData.category;
+  const category = document.getElementById('video-category');
+  if (category) category.textContent = videoData.category;
 
   // Buttons einmalig in den Player-Slot klonen, dann verdrahten
   initReactionButtons();
