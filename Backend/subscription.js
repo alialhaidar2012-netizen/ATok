@@ -3,9 +3,10 @@ import { auth } from './firebase.js';
 import { renderVideoList } from '../Frontend/showVideo.js';
 
 const db = getFirestore();
-const currentUser = auth.currentUser;
 
 export async function isSubscribed(creatorId){
+  const currentUser = auth.currentUser; // this is written in every function so that it is updated every time
+  
   const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
   if(!userSnap.exists()) return false;
 
@@ -13,23 +14,30 @@ export async function isSubscribed(creatorId){
   return subs.includes(creatorId); //log the creatorId
 }
 
-async function toggleSubscription(){
-  const userRef = doc(db, 'users', currentUser.uid);
+export async function toggleSubscription(creatorId, userId){
+  const currentUser = auth.currentUser; // this is written in every function so that it is updated every time
+  
+  const userRef =  doc(db, 'users', currentUser.uid);
   const userSnap = await getDoc(userRef);
 
   let subs = userSnap.data().subscriptions || [];
   let subscribed;
 
   if (subs.includes(creatorId)){  //if the given creatorId from the button onclick is already included unsubscribe this creatorId
-    subs = subs.filter(id => id !===creatorId);
+    subs = subs.filter(id => id !== creatorId);
     subscribed = false
   }else{
     subs.push(creatorId);
     subscribed = true;
   }
+  await updateDoc(userRef, {subscriptions: subs});
+  
+  return subscriptions;
 }
 
 async function getTheSubscribedCreators(){
+  const currentUser = auth.currentUser; // this is written in every function so that it is updated every time
+  
   if(currentUser){
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
@@ -93,7 +101,7 @@ async function showCreatorsVideos(creatorUid, creatorUsername){
       orderBy('createdAt', 'desc') //sort after when you created it
     );
     
-    const searchResult = await getDocs(search);
+    const searchResult = await getDoc(search);
 
     renderVideoList(searchResult, 'creator-videos-container');
     
