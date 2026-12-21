@@ -1,5 +1,5 @@
 import { updateWeights } from '../Backend/Algorithm.js';
-import { toggleSubscription} from '../Backend/subscription.js';
+import { toggleSubscription, isSubscribed} from '../Backend/subscription.js';
 
 export function createActionButtons(){
   const template = document.getElementById('action-buttons-template');
@@ -77,7 +77,12 @@ function setupReactionButtons(scope, videoData){
 
   if(subscrBtn){
   subscrBtn.classList.remove('active');
-    
+
+    if(userId){
+      const result = await isSubscribed(userId);
+      subscrBtn.classList.toggle('active', result);
+      });
+    }
   subscrBtn.onclick = async () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
     subscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
