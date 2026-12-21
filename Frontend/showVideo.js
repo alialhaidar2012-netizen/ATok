@@ -1,4 +1,5 @@
 import { updateWeights } from '../Backend/Algorithm.js';
+import { toggleSubscription} from '../Backend/subscription.js';
 
 export function createActionButtons(){
   const template = document.getElementById('action-buttons-template');
@@ -49,28 +50,39 @@ function setupReactionButtons(scope, videoData){
   //they are made once in index.html in interest to reach a better performance
   const likeBtn = scope.querySelector('.like-btn');  
   const dislikeBtn = scope.querySelector('.dislike-btn');  
-  const suscrBtn = scope.querySelector('.suscribe-btn');
+  const subscrBtn = scope.querySelector('.subscribe-btn');
 
-  likeBtn.classList.remove('active');  
-  dislikeBtn.classList.remove('active');  
-  suscrBtn.classList.remove('active');  
-  
+   
+  if(likeBtn){
+  likeBtn.classList.remove('active');
+    
   likeBtn.onclick = () => {
     console.log(`Like for ${allCategories} pushed!`);
 
     likeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'like');
-  }  
+    }  
+  }
+
+  if(dislikeBtn){
+  dislikeBtn.classList.remove('active');
+  
   dislikeBtn.onclick = () => {
     console.log(`Dislike for ${allCategories} pushed!`);
 
     dislikeBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
     updateWeights(allCategories, 'dislike');
+    }
   }
-  suscrBtn.onclick = () => {
+
+  if(subscrBtn){
+  subscrBtn.classList.remove('active');
+    
+  subscrBtn.onclick = () => {
     console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
     suscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
-    updateWeights(allCategories, 'suscribe');
+    toggleSubscription(creatorId)
+    }
   }
 }
 
