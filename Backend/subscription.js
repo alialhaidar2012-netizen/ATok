@@ -1,11 +1,35 @@
-import { getFirestore, doc, getDoc, collection, where, query, getDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, collection, where, query, getDocs, updateDocs, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 import { auth } from './firebase.js';
 import { renderVideoList } from '../Frontend/showVideo.js';
 
 const db = getFirestore();
+const currentUser = auth.currentUser;
+
+export async function isSubscribed(creatorId){
+  const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+  if(!userSnap.exists()) return false;
+
+  const subs = userSnap.data().subscriptions || [];
+  return subs.includes(creatorId); //log the creatorId
+}
+
+async toggleSubscription(){
+  const userRef = doc(db, 'users', currentUser.uid);
+  const userSnap = await getDoc(userRef);
+
+  let subs = userSnap.data().subscriptions || [];
+  let subscribed;
+
+  if (subs.includes(creatorId)){  //if the given creatorId from the button onclick is already included unsubscribe this creatorId
+    subs = subs.filter(id => id !===creatorId);
+    subscribed = false
+  }else{
+    subs.push(creatorId);
+    subscribed = true;
+  }
+}
 
 async function getTheSubscribedCreators(){
-  const currentUser = auth.currentUser;
   if(currentUser){
     const userSnap = await getDoc(doc(db, 'users', currentUser.uid));  //it is better to get the UID and not the username because two users can have the same username
     
