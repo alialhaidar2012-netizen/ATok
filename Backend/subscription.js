@@ -13,7 +13,7 @@ export async function isSubscribed(creatorId){
   return subs.includes(creatorId); //log the creatorId
 }
 
-async toggleSubscription(){
+async function toggleSubscription(){
   const userRef = doc(db, 'users', currentUser.uid);
   const userSnap = await getDoc(userRef);
 
