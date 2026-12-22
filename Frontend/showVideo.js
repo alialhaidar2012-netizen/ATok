@@ -40,7 +40,7 @@ function createVideoCard(videoData, template){
   return clone;
 }
 
-function setupReactionButtons(scope, videoData){
+async function setupReactionButtons(scope, videoData){
   const { category, subCategories =[], userId} = videoData;  //get it from video Data
                                                              // =[] means it is an Array
   const allCategories = subCategories.length > 0
@@ -79,14 +79,13 @@ function setupReactionButtons(scope, videoData){
   subscrBtn.classList.remove('active');
 
     if(userId){
-      const result = await isSubscribed(userId);
-      subscrBtn.classList.toggle('active', result);
+      const isSub = await isSubscribed(userId);
+      subscrBtn.classList.toggle('active', isSub);
       });
     }
   subscrBtn.onclick = async () => {
-    console.log(`Suscribe for 'user' and ${allCategories} pushed!`); //later I will made this button to work
+    const result = await toggleSubscription(userId);
     subscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
-    toggleSubscription(userId)
     }
   }
 }
