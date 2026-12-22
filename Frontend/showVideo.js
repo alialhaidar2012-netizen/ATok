@@ -81,7 +81,7 @@ async function setupReactionButtons(scope, videoData){
     if(userId){
       const isSub = await isSubscribed(userId);
       subscrBtn.classList.toggle('active', isSub);
-      });
+      };
     }
   subscrBtn.onclick = async () => {
     const result = await toggleSubscription(userId);
