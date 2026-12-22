@@ -81,12 +81,10 @@ async function setupReactionButtons(scope, videoData){
     if(userId){
       const isSub = await isSubscribed(userId);
       subscrBtn.classList.toggle('active', isSub);
-      };
-    }
+      }
   subscrBtn.onclick = async () => {
     const result = await toggleSubscription(userId);
     subscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
-    }
   }
 }
 
