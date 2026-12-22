@@ -53,7 +53,7 @@ async function setupReactionButtons(scope, videoData){
   const subscrBtn = scope.querySelector('.subscribe-btn');
 
    
-  if(typeof likeBtn !== 'undefinded'){
+  if(typeof likeBtn !== 'undefined'){
   likeBtn.classList.remove('active');
     
   likeBtn.onclick = () => {
@@ -78,13 +78,13 @@ async function setupReactionButtons(scope, videoData){
   if(typeof subscrBtn !== 'undefined'){
   subscrBtn.classList.remove('active');
 
-    if(typeof userId !== 'undefinded'){
+    if(typeof userId !== 'undefined'){
       const isSub = await isSubscribed(userId);
       subscrBtn.classList.toggle('active', isSub);
       }
   subscrBtn.onclick = async () => {
     const result = await toggleSubscription(userId);
-    subscrBtn.classList.toggle('active');   //it changes the class of the button so that you see the filled icon
+    subscrBtn.classList.toggle('active', result);   //it changes the class of the button so that you see the filled icon
     };
   }
 }
